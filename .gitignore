@@ -1,0 +1,23 @@
+# Python environments & caches
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Local SQLite database & cached ML model (auto-generated on startup)
+data/*.db
+data/*.joblib
+
+# Large raw Kaggle datasets (keep datasets/README.md tracked)
+datasets/*.csv
+datasets/*.json
+datasets/*.zip
+datasets/*.xlsx
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+~$*

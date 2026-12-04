@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InternMetric · Academic City University</title>
+  <link rel="icon" href="/acity-logo.png" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+
+<body>
+  <!-- ============================ STUDENT SIGN-IN ============================ -->
+  <div class="auth-screen" id="auth-screen">
+    <div class="auth-shell">
+      <div class="auth-box">
+        <div class="auth-logo-row">
+          <img src="/acity-logo.png" alt="Academic City University Logo" class="brand-logo lg" />
+          <div>
+            <h1 class="auth-title">InternMetric</h1>
+            <div class="muted small">Academic City University · Employability &amp; Internship Portal</div>
+          </div>
+        </div>
+
+        <div class="seg auth-tabs" id="auth-tabs">
+          <button type="button" class="active" data-auth-tab="login">Sign In</button>
+          <button type="button" data-auth-tab="signup">Sign Up</button>
+        </div>
+
+        <button type="button" class="btn-google" id="btn-google-signin">
+          <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#EA4335"
+              d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
+            <path fill="#4285F4"
+              d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
+            <path fill="#FBBC05"
+              d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
+            <path fill="#34A853"
+              d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+
+        <div class="or-divider"><span>or use your student email</span></div>
+
+        <form id="login-form" class="auth-form">
+          <div class="field">
+            <label for="l-email">Email</label>
+            <input id="l-email" type="email" required placeholder="you@acity.edu.gh" />
+          </div>
+          <div class="field">
+            <label for="l-password">Password</label>
+            <input id="l-password" type="password" required placeholder="Enter your password" />
+          </div>
+          <div class="parse-error" id="login-error" hidden></div>
+          <button type="submit" class="btn btn-primary btn-block">Sign In →</button>
+          <p class="small muted auth-switch">New to the portal? <a href="#" id="link-to-signup" class="link">Create
+              a free student account</a></p>
+        </form>
+
+        <form id="signup-form" class="auth-form" hidden>
+          <div class="field">
+            <label for="s-name">Full Name</label>
+            <input id="s-name" type="text" required placeholder="e.g. Ama Mensah" />
+          </div>
+          <div class="field">
+            <label for="s-email">Student Email</label>
+            <input id="s-email" type="email" required placeholder="ama.mensah@acity.edu.gh" />
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="s-program">Programme</label>
+              <select id="s-program">
+                <option>BSc Computer Science</option>
+                <option>BSc Information Technology</option>
+                <option>BSc Artificial Intelligence</option>
+                <option>BSc Data Science</option>
+                <option>BSc Cybersecurity</option>
+                <option>BSc Software Engineering</option>
+                <option>BSc Computer Engineering</option>
+                <option>BSc Electrical &amp; Electronics Engineering</option>
+                <option>BSc Mechanical Engineering</option>
+                <option>BSc Biomedical Engineering</option>
+                <option>BSc Industrial &amp; Systems Engineering</option>
+                <option>BBA Banking &amp; Finance</option>
+                <option>BBA Accounting</option>
+                <option>BBA Marketing</option>
+                <option>BBA Human Resource Management</option>
+                <option>BBA Entrepreneurship</option>
+                <option>BBA Management Information Systems</option>
+                <option>BBA Business Administration</option>
+                <option>BA Journalism &amp; Mass Communication</option>
+                <option>BA Advertising &amp; Public Relations</option>
+                <option>BA Communication Design</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="s-year">Year of Study</label>
+              <select id="s-year">
+                <option value="1">Year 1 (Level 100)</option>
+                <option value="2">Year 2 (Level 200)</option>
+                <option value="3" selected>Year 3 (Level 300)</option>
+                <option value="4">Year 4 (Level 400)</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="s-password">Password (6+ characters)</label>
+            <input id="s-password" type="password" required minlength="6" placeholder="Choose a password" />
+          </div>
+          <div class="parse-error" id="signup-error" hidden></div>
+          <button type="submit" class="btn btn-primary btn-block">Create Student Account →</button>
+          <p class="small muted auth-switch">Already have an account? <a href="#" id="link-to-login" class="link">Sign
+              in here</a></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Google Account Chooser Modal -->
+  <div class="modal-backdrop" id="google-modal" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div style="display:flex;align-items:center;gap:10px">
+          <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#EA4335"
+              d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
+            <path fill="#4285F4"
+              d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
+            <path fill="#FBBC05"
+              d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
+            <path fill="#34A853"
+              d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
+          </svg>
+          <h3>Choose a Google account</h3>
+        </div>
+        <button type="button" class="icon-btn" id="btn-close-google" aria-label="Close">✕</button>
+      </div>
+      <p class="small muted">to continue to <b>InternMetric</b></p>
+      <div class="google-accounts" id="google-accounts">
+        <button type="button" class="g-acct" data-g-email="kwame.amankwah@acity.edu.gh"
+          data-g-name="Kwame Agyeman Amankwah">
+          <div class="avatar">KA</div>
+          <div><b>Kwame Agyeman Amankwah</b><small>kwame.amankwah@acity.edu.gh</small></div>
+        </button>
+        <button type="button" class="g-acct" data-g-email="richard.homiah@acity.edu.gh"
+          data-g-name="Richard Fiifi Homiah">
+          <div class="avatar">RH</div>
+          <div><b>Richard Fiifi Homiah</b><small>richard.homiah@acity.edu.gh</small></div>
+        </button>
+        <button type="button" class="g-acct" data-g-email="reginald.nabrah@acity.edu.gh"
+          data-g-name="Reginald Justin Tetteh Nabrah">
+          <div class="avatar">RN</div>
+          <div><b>Reginald Justin Tetteh Nabrah</b><small>reginald.nabrah@acity.edu.gh</small></div>
+        </button>
+      </div>
+      <div class="or-divider"><span>or use another Google account</span></div>
+      <form id="google-custom-form" class="stack-sm">
+        <input id="g-custom-email" type="email" required placeholder="your.name@acity.edu.gh or @gmail.com" />
+        <button type="submit" class="btn btn-primary btn-block">Continue with this Google account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================ MAIN PORTAL (HORIZONTAL TOP NAV) ============================ -->
+  <div class="portal" id="app-shell" hidden>
+    <header class="topnav">
+      <div class="wrap topnav-inner">
+        <div class="brand-inline" style="cursor:pointer" id="brand-home">
+          <img src="/acity-logo.png" alt="Academic City University Logo" class="brand-logo" />
+          <div>
+            <div class="brand-name">InternMetric</div>
+            <div class="brand-sub">Academic City University</div>
+          </div>
+        </div>
+
+        <nav class="top-links" aria-label="Primary navigation">
+          <button class="top-link active" data-page="upload">Upload CV</button>
+          <button class="top-link" data-page="review">Review</button>
+          <button class="top-link" data-page="readiness">Readiness</button>
+          <button class="top-link" data-page="advisor">Course Guide</button>
+          <button class="top-link" data-page="matches">Internships <span class="badge" id="nav-match-badge"
+              hidden></span></button>
+          <button class="top-link" data-page="catalog">Catalogue</button>
+          <button class="top-link" data-page="method">How It Works</button>
+        </nav>
+
+        <div class="user-menu-wrap" id="top-user"></div>
+      </div>
+    </header>
+
+    <div class="academic-banner">
+      <div class="wrap academic-banner-inner">
+        <span><strong>Academic Decision-Support Tool:</strong> Complements Academic City Career Services. Scores reflect
+          alignment with stated criteria, not employment predictions.</span>
+        <span id="banner-step-hint" class="muted">Step 1 of 5</span>
+      </div>
+    </div>
+
+    <main class="wrap page-main">
+      <!-- ==================== PAGE 1: UPLOAD CV ==================== -->
+      <section class="page active" id="page-upload">
+        <div class="page-intro">
+          <h1>Start with Your Student CV</h1>
+          <p class="muted">Upload your CV on the left, or try a sample Academic City student CV on the right to see how
+            the system works.</p>
+        </div>
+
+        <div class="split-2">
+          <div class="card">
+            <h2>Upload Your CV (PDF, DOCX, or TXT)</h2>
+            <p class="muted small">We read your CV in memory to pre-fill your academic details and suggest competency
+              levels backed by quotes. Your file is never stored.</p>
+
+            <label class="dropzone" id="dropzone" tabindex="0">
+              <input type="file" id="cv-input" accept=".pdf,.docx,.txt" hidden />
+              <div class="dz-icon" data-icon="upload-cloud"></div>
+              <div class="dz-title">Drag &amp; drop your CV here</div>
+              <div class="dz-sub">or <span class="link">click to browse your computer</span></div>
+              <div class="dz-meta">PDF, DOCX or TXT · up to 5 MB</div>
+            </label>
+
+            <div class="parse-panel" id="parse-panel" hidden>
+              <div class="parse-file">
+                <div class="file-ico" data-icon="file"></div>
+                <div>
+                  <b id="parse-filename">cv.pdf</b>
+                  <small id="parse-filesize" class="muted" style="display:block"></small>
+                </div>
+              </div>
+              <ul class="parse-steps" id="parse-steps">
+                <li><span class="ps-ico"></span>Reading document text</li>
+                <li><span class="ps-ico"></span>Detecting CV sections</li>
+                <li><span class="ps-ico"></span>Extracting academic details</li>
+                <li><span class="ps-ico"></span>Mapping evidence to 19 competencies</li>
+              </ul>
+              <div class="parse-error" id="parse-error" hidden></div>
+            </div>
+
+            <div class="privacy">
+              <span data-icon="lock"></span>
+              <span>Privacy first: your original CV file and personal contact details are never saved to the
+                database.</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Try a Sample Student CV</h2>
+            <p class="muted small">New here or presenting a demo? Click any Academic City demo CV below to
+              jump straight to Step 2.</p>
+            <ul class="sample-list" id="sample-list"></ul>
+
+            <div class="divider"></div>
+            <h3>Other Ways to Begin</h3>
+            <div class="stack-sm">
+              <button class="btn btn-secondary btn-block" id="btn-manual"><span data-icon="edit"></span>Fill Out My
+                Profile Manually →</button>
+              <div class="field">
+                <label for="demo-select">Or load a synthetic evaluation profile:</label>
+                <select id="demo-select">
+                  <option value="">Choose a synthetic test profile…</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE 2: REVIEW PROFILE ==================== -->
+      <section class="page" id="page-review">
+        <div class="page-intro">
+          <h1>Review Your Academic Profile &amp; Competencies</h1>
+          <p class="muted">Confirm what we found on your CV on the left, and fine-tune your competency levels on the
+            right. Leaving a skill at <b>0</b> marks it as <em>No evidence</em> — never as a failure.</p>
+        </div>
+
+        <div id="review-empty" class="card empty-box" hidden>
+          <h3>No profile loaded yet</h3>
+          <p class="muted">Upload your CV or choose a sample student first.</p>
+          <button class="btn btn-primary" data-goto="upload">← Go to Upload CV</button>
+        </div>
+
+        <div id="review-body" hidden>
+          <div class="split-2">
+            <div class="stack-md">
+              <div class="card">
+                <div class="card-head">
+                  <div>
+                    <h2>Academic Details</h2>
+                    <p class="muted small" id="review-source-note"></p>
+                  </div>
+                </div>
+                <form id="profile-form" class="form-grid" autocomplete="off">
+                  <div class="field span-2">
+                    <label for="f-name">Full Name</label>
+                    <input id="f-name" type="text" placeholder="e.g. Ama Mensah" />
+                  </div>
+                  <div class="field span-2">
+                    <label for="f-program">Undergraduate Programme</label>
+                    <select id="f-program">
+                      <option value="">Select programme…</option>
+                      <option>BSc Computer Science</option>
+                      <option>BSc Information Technology</option>
+                      <option>BSc Artificial Intelligence</option>
+                      <option>BSc Data Science</option>
+                      <option>BSc Cybersecurity</option>
+                      <option>BSc Software Engineering</option>
+                      <option>BSc Computer Engineering</option>
+                      <option>BSc Electrical &amp; Electronics Engineering</option>
+                      <option>BSc Mechanical Engineering</option>
+                      <option>BSc Biomedical Engineering</option>
+                      <option>BSc Industrial &amp; Systems Engineering</option>
+                      <option>BBA Banking &amp; Finance</option>
+                      <option>BBA Accounting</option>
+                      <option>BBA Marketing</option>
+                      <option>BBA Human Resource Management</option>
+                      <option>BBA Entrepreneurship</option>
+                      <option>BBA Management Information Systems</option>
+                      <option>BBA Business Administration</option>
+                      <option>BA Journalism &amp; Mass Communication</option>
+                      <option>BA Advertising &amp; Public Relations</option>
+                      <option>BA Communication Design</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="f-year">Year of Study</label>
+                    <select id="f-year">
+                      <option value="">Select…</option>
+                      <option value="1">Year 1 (Level 100)</option>
+                      <option value="2">Year 2 (Level 200)</option>
+                      <option value="3">Year 3 (Level 300)</option>
+                      <option value="4">Year 4 (Level 400)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="f-gpa">CGPA (0.00 – 4.00)</label>
+                    <input id="f-gpa" type="number" min="0" max="4" step="0.01" placeholder="e.g. 3.40" />
+                  </div>
+                  <div class="field span-2">
+                    <label for="f-work-mode">Preferred Work Mode</label>
+                    <select id="f-work-mode">
+                      <option value="Any">No preference</option>
+                      <option value="On-site">On-site</option>
+                      <option value="Hybrid">Hybrid</option>
+                      <option value="Remote">Remote</option>
+                    </select>
+                  </div>
+                  <div class="field span-2">
+                    <label for="f-interests">Career Interests</label>
+                    <textarea id="f-interests" rows="2"
+                      placeholder="e.g. Backend engineering, AI research, data analytics"></textarea>
+                  </div>
+                  <div class="field span-2">
+                    <label for="f-coursework">Relevant Academic City Coursework</label>
+                    <textarea id="f-coursework" rows="2"
+                      placeholder="e.g. Database Systems, Software Engineering, Web Technologies"></textarea>
+                  </div>
+                  <div class="field span-2">
+                    <label for="f-projects">Projects &amp; Practical Experience</label>
+                    <textarea id="f-projects" rows="3"
+                      placeholder="Briefly summarize your projects and tools used"></textarea>
+                  </div>
+                </form>
+              </div>
+
+              <div class="card" id="cv-insights"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Competency Self-Check</h2>
+                  <p class="muted small">0 = No evidence · 1 = Novice · 2 = Developing · 3 = Proficient · 4 = Advanced
+                  </p>
+                </div>
+              </div>
+              <div class="seg" id="comp-tabs" style="margin-bottom:14px">
+                <button type="button" class="active" data-tab="TECHNICAL">Technical Skills</button>
+                <button type="button" data-tab="NACE">NACE Career Readiness</button>
+              </div>
+              <div class="comp-list" id="comp-list"></div>
+            </div>
+          </div>
+
+          <div class="page-footer-nav">
+            <button class="btn btn-secondary" data-goto="upload">← Back to Upload CV</button>
+            <div class="nav-right-group">
+              <button class="btn btn-secondary" id="btn-save-profile"><span data-icon="save"></span>Save
+                Profile</button>
+              <button class="btn btn-primary btn-lg" id="btn-generate">Run AI Assessment &amp; View Readiness →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE 3: MY READINESS ==================== -->
+      <section class="page" id="page-readiness">
+        <div class="page-intro">
+          <h1>Your Employability Readiness Profile</h1>
+          <p class="muted">A clear visual snapshot of your NACE career-readiness indicators (left) and your 11 technical
+            computing skills (right).</p>
+        </div>
+
+        <div id="readiness-empty" class="card empty-box">
+          <h3>No assessment yet</h3>
+          <p class="muted">Upload your CV and click "Run AI Assessment" to see your readiness charts.</p>
+          <button class="btn btn-primary" data-goto="upload">Start Assessment →</button>
+        </div>
+        <div id="readiness-body" hidden></div>
+      </section>
+
+      <!-- ==================== PAGE 4: AI ADVISOR ==================== -->
+      <section class="page" id="page-advisor">
+        <div class="page-intro">
+          <h1>Your Personal AI Employability Advisor</h1>
+          <p class="muted">Concrete advice on which skills and Academic City University courses will unlock the most
+            internship opportunities for you.</p>
+        </div>
+
+        <div id="advisor-empty" class="card empty-box">
+          <h3>Advisor waiting for your profile</h3>
+          <p class="muted">Complete your assessment to unlock personalized Academic City course and skill advice.</p>
+          <button class="btn btn-primary" data-goto="upload">Start Assessment →</button>
+        </div>
+        <div id="advisor-body" hidden></div>
+      </section>
+
+      <!-- ==================== PAGE 5: RANKED INTERNSHIPS ==================== -->
+      <section class="page" id="page-matches">
+        <div class="page-intro row-between">
+          <div>
+            <h1>Your Ranked Internship Matches</h1>
+            <p class="muted">Select any internship on the left to see its score breakdown, requirement check, and
+              recommended next steps.</p>
+          </div>
+          <div class="nav-right-group">
+            <button class="btn btn-secondary" id="btn-sync-live-res"><span data-icon="refresh"></span>Sync Live
+              Postings</button>
+            <button class="btn btn-secondary" id="btn-print-report"><span data-icon="print"></span>Print Report</button>
+          </div>
+        </div>
+
+        <div id="matches-empty" class="card empty-box">
+          <h3>No recommendations generated yet</h3>
+          <p class="muted">Run your employability assessment to see ranked Ghanaian, Global Remote, and Fully Sponsored
+            international internships.</p>
+          <button class="btn btn-primary" data-goto="upload">Start Assessment →</button>
+        </div>
+        <div id="matches-body" hidden></div>
+      </section>
+
+      <!-- ==================== PAGE 6: CATALOGUE ==================== -->
+      <section class="page" id="page-catalog">
+        <div class="page-intro row-between">
+          <div>
+            <h1>Global &amp; Ghanaian Internship Catalogue</h1>
+            <p class="muted">Companies, UN/NGOs, research labs, universities, and open-source foundations — plus
+              real-time live postings.</p>
+          </div>
+          <button class="btn btn-primary" id="btn-sync-live-cat"><span data-icon="refresh"></span>Sync Live
+            Postings</button>
+        </div>
+
+        <div class="card">
+          <div class="toolbar">
+            <div class="search"><span data-icon="search"></span><input id="cat-search" type="search"
+                placeholder="Search roles, organizations, countries, or skills…" /></div>
+            <select id="cat-domain">
+              <option value="">All domains</option>
+            </select>
+            <select id="cat-mode">
+              <option value="">All work modes</option>
+              <option>On-site</option>
+              <option>Hybrid</option>
+              <option>Remote</option>
+            </select>
+            <span class="muted small" id="cat-count"></span>
+          </div>
+          <div class="split-2" id="cat-cards"></div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE 7: ABOUT AI / METHODOLOGY ==================== -->
+      <section class="page" id="page-method">
+        <div class="page-intro">
+          <h1>How InternMetric Scores Matches</h1>
+          <p class="muted">Clear, transparent scoring built for Academic City University undergraduate students.</p>
+        </div>
+
+        <div class="split-2">
+          <div class="card">
+            <h2>Hybrid AI Scoring Formula</h2>
+            <p class="muted small">Every match blends a 75% transparent rubric with a 25% trained scikit-learn Gradient
+              Boosting Regressor:</p>
+            <table class="table compact" style="margin-top:12px">
+              <thead>
+                <tr>
+                  <th>Component</th>
+                  <th>Weight</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Structured Competency Match (required ×2, preferred ×1)</td>
+                  <td><b>45%</b></td>
+                </tr>
+                <tr>
+                  <td>NACE Career-Readiness Alignment (cosine + magnitude)</td>
+                  <td><b>20%</b></td>
+                </tr>
+                <tr>
+                  <td>NLP Semantic Similarity (TF-IDF + TruncatedSVD LSA)</td>
+                  <td><b>20%</b></td>
+                </tr>
+                <tr>
+                  <td>Eligibility &amp; International Mobility Policy</td>
+                  <td><b>15%</b></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="divider"></div>
+            <h3>International Mobility Policy</h3>
+            <p class="small muted">Opportunities outside Ghana are eligible only when they are <b>Global Remote</b> or
+              provide <b>Full Relocation Sponsorship</b> (travel, transport, food, living space, and allowance).</p>
+          </div>
+
+          <div class="card" id="ai-status-card">
+            <h2>Four Evidence States</h2>
+            <ul class="state-list">
+              <li><span class="pill pill-match">Matched</span> Your recorded level meets or exceeds the requirement.
+              </li>
+              <li><span class="pill pill-gap">Gap</span> Recorded evidence exists, but below the required level.</li>
+              <li><span class="pill pill-none">No evidence</span> Not yet assessed — never treated as a deficit.</li>
+              <li><span class="pill pill-na">Not stated</span> The posting did not disclose this field.</li>
+            </ul>
+            <div class="divider"></div>
+            <div id="ai-live-metrics"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE 8: SETTINGS ==================== -->
+      <section class="page" id="page-settings">
+        <div class="page-intro">
+          <h1>Student Account &amp; Portal Settings</h1>
+          <p class="muted">Manage your Academic City student details, default internship preferences, reading comfort,
+            and password.</p>
+        </div>
+
+        <div class="split-2">
+          <div class="card">
+            <h2>Account &amp; Academic Preferences</h2>
+            <p class="small muted" id="set-email-display"></p>
+
+            <!-- Profile Picture Upload Block -->
+            <div class="avatar-upload-row">
+              <div class="avatar-preview" id="set-avatar-preview">ST</div>
+              <div class="avatar-upload-actions">
+                <label class="btn btn-secondary btn-sm" style="cursor:pointer">
+                  Upload Profile Photo
+                  <input type="file" id="set-avatar-input" accept="image/*" hidden />
+                </label>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-remove-avatar">Remove</button>
+                <small class="muted" style="display:block;margin-top:4px">PNG or JPG · shown in the top-right account
+                  menu</small>
+              </div>
+            </div>
+
+            <form id="settings-profile-form" class="stack-sm" style="margin-top:14px">
+              <div class="field">
+                <label for="set-name">Full Name</label>
+                <input id="set-name" type="text" required />
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="set-program">Programme</label>
+                  <select id="set-program">
+                    <option>BSc Computer Science</option>
+                    <option>BSc Information Technology</option>
+                    <option>BSc Artificial Intelligence</option>
+                    <option>BSc Data Science</option>
+                    <option>BSc Cybersecurity</option>
+                    <option>BSc Software Engineering</option>
+                    <option>BSc Computer Engineering</option>
+                    <option>BSc Electrical &amp; Electronics Engineering</option>
+                    <option>BSc Mechanical Engineering</option>
+                    <option>BSc Biomedical Engineering</option>
+                    <option>BSc Industrial &amp; Systems Engineering</option>
+                    <option>BBA Banking &amp; Finance</option>
+                    <option>BBA Accounting</option>
+                    <option>BBA Marketing</option>
+                    <option>BBA Human Resource Management</option>
+                    <option>BBA Entrepreneurship</option>
+                    <option>BBA Management Information Systems</option>
+                    <option>BBA Business Administration</option>
+                    <option>BA Journalism &amp; Mass Communication</option>
+                    <option>BA Advertising &amp; Public Relations</option>
+                    <option>BA Communication Design</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="set-year">Year of Study</label>
+                  <select id="set-year">
+                    <option value="1">Year 1 (Level 100)</option>
+                    <option value="2">Year 2 (Level 200)</option>
+                    <option value="3">Year 3 (Level 300)</option>
+                    <option value="4">Year 4 (Level 400)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="set-mode">Default Work Mode</label>
+                  <select id="set-mode">
+                    <option value="Any">No preference</option>
+                    <option value="On-site">On-site</option>
+                    <option value="Hybrid">Hybrid</option>
+                    <option value="Remote">Remote</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="set-scope">Default Internship Region</label>
+                  <select id="set-scope">
+                    <option value="ALL">All (Ghana &amp; Global)</option>
+                    <option value="Ghana">Ghana Only</option>
+                    <option value="Global Remote">Global Remote</option>
+                    <option value="Global Fully Sponsored">Global Fully Sponsored</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">Save Account Preferences</button>
+            </form>
+          </div>
+
+          <div class="stack-md">
+            <div class="card">
+              <h2>Appearance &amp; Reading Comfort</h2>
+              <div class="field" style="margin-top:10px">
+                <label>Portal Theme</label>
+                <div class="seg" id="theme-switcher" style="width:100%">
+                  <button type="button" class="active" data-theme-val="light" style="flex:1">☀️ Light Theme</button>
+                  <button type="button" data-theme-val="dark" style="flex:1">🌙 Soft Dark Theme</button>
+                </div>
+              </div>
+              <div class="stack-sm" style="margin-top:12px">
+                <label class="toggle-row">
+                  <input type="checkbox" id="set-large-text" />
+                  <span><b>Comfortable Larger Font</b><small class="muted" style="display:block">Increases reading size
+                      across all pages.</small></span>
+                </label>
+                <label class="toggle-row">
+                  <input type="checkbox" id="set-elig-only" />
+                  <span><b>Show Only Eligible Internships by Default</b><small class="muted"
+                      style="display:block">Automatically hides Ineligible roles on the Internships page.</small></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2>Security &amp; Session</h2>
+              <form id="settings-password-form" class="stack-sm" style="margin-top:10px">
+                <div class="field">
+                  <label for="set-new-pw">Update Password (min. 6 characters)</label>
+                  <input id="set-new-pw" type="password" minlength="6" required placeholder="Enter a new password" />
+                </div>
+                <button type="submit" class="btn btn-secondary">Update Password</button>
+              </form>
+              <div class="divider"></div>
+              <p class="small muted">Your uploaded CV files are never stored on disk, and contact details are excluded
+                from saved records.</p>
+              <button type="button" class="btn btn-secondary btn-block" id="btn-settings-signout"
+                style="margin-top:12px">Sign Out</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast-root" id="toast-root" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+
+</html>
