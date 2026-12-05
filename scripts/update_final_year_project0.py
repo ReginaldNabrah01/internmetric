@@ -86,12 +86,12 @@ def _insert_p_before(anchor_p, text: str = "", bold: bool = False, size: int = 1
 
 def _insert_chapter_heading(anchor_p, chapter_label: str, chapter_title: str):
     _insert_p_before(
-        anchor_p, chapter_label, bold=True, size=14, color=ACITY_RED,
+        anchor_p, chapter_label, bold=True, size=14, color=RGBColor(0x00, 0x00, 0x00),
         align=WD_ALIGN_PARAGRAPH.CENTER, space_before=6, space_after=4,
         page_break_before=True,
     )
     _insert_p_before(
-        anchor_p, chapter_title, bold=True, size=14,
+        anchor_p, chapter_title, bold=True, size=14, color=RGBColor(0x00, 0x00, 0x00),
         align=WD_ALIGN_PARAGRAPH.CENTER, space_before=0, space_after=12,
     )
 
@@ -104,35 +104,38 @@ def _insert_h2(anchor_p, text: str):
 
 
 def _insert_table_before(doc: Document, anchor_p, headers: list[str], rows: list[list[str]]):
+    """Insert a clean, colourless black-and-white academic table (no shading or colour)."""
     tbl = doc.add_table(rows=1 + len(rows), cols=len(headers))
     tbl.style = "Table Grid"
     for c_idx, h in enumerate(headers):
         cell = tbl.rows[0].cells[c_idx]
-        _set_cell_shading(cell, "C8102E")
         p = cell.paragraphs[0]
         p.alignment = WD_ALIGN_PARAGRAPH.LEFT
         p.paragraph_format.first_line_indent = Inches(0)
-        p.paragraph_format.space_before = Pt(2)
-        p.paragraph_format.space_after = Pt(2)
+        p.paragraph_format.left_indent = Inches(0)
+        p.paragraph_format.space_before = Pt(3)
+        p.paragraph_format.space_after = Pt(3)
+        p.paragraph_format.line_spacing = 1.15
         r = p.add_run(h)
         r.font.name = FONT_NAME
-        r.font.size = Pt(10)
+        r.font.size = Pt(10.5)
         r.bold = True
-        r.font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
+        r.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
 
     for r_idx, row in enumerate(rows):
         for c_idx, val in enumerate(row):
             cell = tbl.rows[r_idx + 1].cells[c_idx]
-            if r_idx % 2 == 1:
-                _set_cell_shading(cell, "F7F7F7")
             p = cell.paragraphs[0]
             p.alignment = WD_ALIGN_PARAGRAPH.LEFT
             p.paragraph_format.first_line_indent = Inches(0)
+            p.paragraph_format.left_indent = Inches(0)
             p.paragraph_format.space_before = Pt(2)
             p.paragraph_format.space_after = Pt(2)
+            p.paragraph_format.line_spacing = 1.15
             r = p.add_run(val)
             r.font.name = FONT_NAME
-            r.font.size = Pt(9.5)
+            r.font.size = Pt(10)
+            r.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
 
     anchor_p._p.addprevious(tbl._tbl)
     _insert_p_before(anchor_p, "", space_before=0, space_after=6)
@@ -292,28 +295,66 @@ def main() -> None:
         ):
             to_delete.append(p)
 
-        # Comment #18: Make the 3 objectives measurable
+        # Comment #18: Make the 3 objectives measurable with clean uniform numbered list alignment
         elif stripped == "To select suitable employability competencies and requirements for the internships.":
+            p.style = doc.styles["Normal"]
             _replace_text_keep_block(
                 p,
                 "1. To model 23 measurable employability competencies (8 National Association of Colleges and "
                 "Employers [NACE, 2024] competencies and 15 multi-faculty skills) on a 0–4 scale and extract "
                 "them automatically from uploaded PDF, DOCX, and TXT CVs.",
             )
+            p.paragraph_format.left_indent = Inches(0.35)
+            p.paragraph_format.first_line_indent = Inches(-0.25)
+            p.paragraph_format.space_after = Pt(5)
         elif stripped == "To analyze student profiles against internships requirements and find out competency gaps.":
+            p.style = doc.styles["Normal"]
             _replace_text_keep_block(
                 p,
                 "2. To implement a four-state profile-to-internship matching engine (MATCHED, GAP, NO_EVIDENCE, "
                 "UNAVAILABLE) that detects skill gaps accurately without penalizing unassessed skills, and links "
                 "gaps to relevant Academic City University courses.",
             )
+            p.paragraph_format.left_indent = Inches(0.35)
+            p.paragraph_format.first_line_indent = Inches(-0.25)
+            p.paragraph_format.space_after = Pt(5)
         elif stripped == "To prioritize suitable internships and justify each of the recommendations.":
+            p.style = doc.styles["Normal"]
             _replace_text_keep_block(
                 p,
                 "3. To rank curated and live internships using a hybrid rubric and machine learning model "
                 "(achieving 5-fold cross-validation R² >= 0.90) with clear criterion-level justifications, "
                 "verified at 100% pass rate across automated tests.",
             )
+            p.paragraph_format.left_indent = Inches(0.35)
+            p.paragraph_format.first_line_indent = Inches(-0.25)
+            p.paragraph_format.space_after = Pt(8)
+
+        # Normalize all 3 Research Questions consistently (no mixed Heading 8 / List Paragraph styles)
+        elif stripped == "How can employability competencies and internship criteria be modeled within the system?":
+            p.style = doc.styles["Normal"]
+            _replace_text_keep_block(p, "1. How can employability competencies and internship criteria be modeled within the system?")
+            for r in p.runs:
+                r.bold = True
+            p.paragraph_format.left_indent = Inches(0.35)
+            p.paragraph_format.first_line_indent = Inches(-0.25)
+            p.paragraph_format.space_after = Pt(3)
+        elif stripped == "How is the matching of students' profiles with internship criteria performed in order to detect competency gaps?":
+            p.style = doc.styles["Normal"]
+            _replace_text_keep_block(p, "2. How is the matching of students' profiles with internship criteria performed in order to detect competency gaps?")
+            for r in p.runs:
+                r.bold = True
+            p.paragraph_format.left_indent = Inches(0.35)
+            p.paragraph_format.first_line_indent = Inches(-0.25)
+            p.paragraph_format.space_after = Pt(3)
+        elif stripped.startswith("What criteria can relevant internship opportunities be ranked"):
+            p.style = doc.styles["Normal"]
+            _replace_text_keep_block(p, "3. By what criteria can relevant internship opportunities be ranked, and how should each suggestion be justified?")
+            for r in p.runs:
+                r.bold = True
+            p.paragraph_format.left_indent = Inches(0.35)
+            p.paragraph_format.first_line_indent = Inches(-0.25)
+            p.paragraph_format.space_after = Pt(3)
 
         # Comment #20: Clearer link between Research Questions and design/evaluation
         elif "This research question concerns the choice and structuring" in p.text:
@@ -604,9 +645,80 @@ def main() -> None:
         "an approved campus pilot across all four faculties.",
     )
 
-    # Enforce Times New Roman on EVERY style, paragraph, run, table, header, and footer
+    # Rebuild clean, accurate Table of Contents (removes stale 3-chapter Word SDT block)
+    from docx.enum.text import WD_TAB_ALIGNMENT, WD_TAB_LEADER
+    body_el = doc.element.body
+    for sdt in list(body_el.findall(qn("w:sdt"))):
+        body_el.remove(sdt)
+
+    toc_anchor = None
+    for p in doc.paragraphs:
+        if p.text.strip().upper() == "CHAPTER 1":
+            toc_anchor = p
+            p.paragraph_format.page_break_before = True
+            break
+    # Remove any leftover plain 'Table of Contents' label paragraph right before Chapter 1
+    for p in list(doc.paragraphs):
+        if p.text.strip().lower() == "table of contents":
+            _remove_paragraph(p)
+
+    if toc_anchor is not None:
+        _insert_p_before(
+            toc_anchor, "TABLE OF CONTENTS", bold=True, size=14,
+            color=RGBColor(0x00, 0x00, 0x00), align=WD_ALIGN_PARAGRAPH.CENTER,
+            space_before=6, space_after=12, page_break_before=True,
+        )
+        toc_items = [
+            ("DECLARATION", 0, True),
+            ("ABSTRACT", 0, True),
+            ("DEDICATION", 0, True),
+            ("ACKNOWLEDGEMENT", 0, True),
+            ("CHAPTER 1: INTRODUCTION", 0, True),
+            ("1.1 Background of Study", 0.3, False),
+            ("1.2 Problem Statement", 0.3, False),
+            ("1.3 Aims and Objectives", 0.3, False),
+            ("1.4 Research Questions", 0.3, False),
+            ("1.5 Scope", 0.3, False),
+            ("1.6 Organization of the Study", 0.3, False),
+            ("CHAPTER 2: LITERATURE REVIEW", 0, True),
+            ("2.1 Introduction", 0.3, False),
+            ("2.2 Theoretical and Conceptual Foundations", 0.3, False),
+            ("2.3 Review of Related Studies", 0.3, False),
+            ("2.4 Gaps and Conclusion", 0.3, False),
+            ("CHAPTER 3: METHODOLOGY", 0, True),
+            ("3.1 Software Development Approach", 0.3, False),
+            ("3.2 System Architecture and Tools", 0.3, False),
+            ("3.3 Competency Taxonomy and Data Sources", 0.3, False),
+            ("3.4 CV Reading, Four-State Gap Checking, and Hybrid Scoring", 0.3, False),
+            ("3.5 Technical Verification Procedures", 0.3, False),
+            ("CHAPTER 4: SYSTEM IMPLEMENTATION, TESTING, AND RESULTS", 0, True),
+            ("4.1 Implemented Web Application (InternMetric)", 0.3, False),
+            ("4.2 Automated Unit and Integration Test Results", 0.3, False),
+            ("4.3 Machine Learning and Public Dataset Benchmarks", 0.3, False),
+            ("CHAPTER 5: SUMMARY, CONCLUSIONS, AND RECOMMENDATIONS", 0, True),
+            ("5.1 Summary of Findings", 0.3, False),
+            ("5.2 Conclusions and Recommendations for Phase II", 0.3, False),
+            ("REFERENCES", 0, True),
+        ]
+        for label, indent_in, is_bold in toc_items:
+            tp = toc_anchor.insert_paragraph_before("")
+            tp.alignment = WD_ALIGN_PARAGRAPH.LEFT
+            pf = tp.paragraph_format
+            pf.left_indent = Inches(indent_in)
+            pf.first_line_indent = Inches(0)
+            pf.space_before = Pt(3 if is_bold else 1)
+            pf.space_after = Pt(3 if is_bold else 2)
+            pf.line_spacing = 1.25
+            r = tp.add_run(label)
+            r.font.name = FONT_NAME
+            r.font.size = Pt(11.5)
+            r.bold = is_bold
+            r.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
+
+    # Enforce Times New Roman and clean black text on EVERY style, paragraph, run, table, header, and footer
     def _set_tnr_run(run):
         run.font.name = FONT_NAME
+        run.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
         rPr = run._r.get_or_add_rPr()
         rFonts = rPr.find(qn("w:rFonts"))
         if rFonts is None:
