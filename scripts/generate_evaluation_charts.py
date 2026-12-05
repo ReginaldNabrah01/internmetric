@@ -16,6 +16,8 @@ import time
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+plt.rcParams["font.family"] = "Times New Roman"
+plt.rcParams["font.serif"] = ["Times New Roman"]
 import numpy as np
 
 from engine.ai_model import train_and_evaluate_models
@@ -80,7 +82,7 @@ def main() -> None:
 
     # 3. End-to-end CV Upload -> Parse -> Recommend Benchmark
     cv_rows = []
-    for fn in ("abena_owusu_cs.pdf", "kwesi_appiah_it.docx", "esi_badu_mis.pdf"):
+    for fn in ("kwame_amankwah_cs.pdf", "richard_homiah_it.docx", "reginald_nabrah_cs.pdf"):
         path = os.path.join(SAMPLES_DIR, fn)
         with open(path, "rb") as fh:
             parsed = parse_cv_file(fn, fh.read(), today=date(2026, 11, 22))

@@ -196,6 +196,22 @@ def main() -> None:
         "Place this alongside Slide 13 as the extra 2 slides (12 core defense slides + 2 Turnitin slides = 14 slides total).",
     ], font_pt=16)
 
+    # Enforce Times New Roman on EVERY text run across all 14 slides
+    for slide in prs.slides:
+        for shape in slide.shapes:
+            if shape.has_text_frame:
+                for para in shape.text_frame.paragraphs:
+                    para.font.name = "Times New Roman"
+                    for run in para.runs:
+                        run.font.name = "Times New Roman"
+            if shape.has_table:
+                for row in shape.table.rows:
+                    for cell in row.cells:
+                        for para in cell.text_frame.paragraphs:
+                            para.font.name = "Times New Roman"
+                            for run in para.runs:
+                                run.font.name = "Times New Roman"
+
     prs.save(OUT_PATH)
     print(f"Created 14-slide InternMetric Phase 1 Defense Deck: {OUT_PATH} (Slides: {len(prs.slides)})")
 

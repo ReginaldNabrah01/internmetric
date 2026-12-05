@@ -604,6 +604,35 @@ def main() -> None:
         "an approved campus pilot across all four faculties.",
     )
 
+    # Enforce Times New Roman on EVERY style, paragraph, run, table, header, and footer
+    def _set_tnr_run(run):
+        run.font.name = FONT_NAME
+        rPr = run._r.get_or_add_rPr()
+        rFonts = rPr.find(qn("w:rFonts"))
+        if rFonts is None:
+            rFonts = OxmlElement("w:rFonts")
+            rPr.insert(0, rFonts)
+        for attr in ("w:ascii", "w:hAnsi", "w:cs", "w:eastAsia"):
+            rFonts.set(qn(attr), FONT_NAME)
+
+    for st in doc.styles:
+        if hasattr(st, "font") and st.font is not None:
+            st.font.name = FONT_NAME
+    for p in doc.paragraphs:
+        for r in p.runs:
+            _set_tnr_run(r)
+    for tbl in doc.tables:
+        for row in tbl.rows:
+            for cell in row.cells:
+                for p in cell.paragraphs:
+                    for r in p.runs:
+                        _set_tnr_run(r)
+    for sec in doc.sections:
+        for hf in (sec.header, sec.footer):
+            for p in hf.paragraphs:
+                for r in p.runs:
+                    _set_tnr_run(r)
+
     doc.save(OUT_DOCX)
     print(f"Saved surgically edited FinalYearProject0_Corrected.docx: {OUT_DOCX}")
 
