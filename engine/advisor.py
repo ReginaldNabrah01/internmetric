@@ -132,7 +132,7 @@ def generate_ai_advice(
             f"Closing your top {min(2, len(priority_upgrades))} skill gap(s) and documenting unassessed skills "
             f"will unlock higher match scores across the catalogue."
             if (priority_upgrades or cv_quick_wins)
-            else "Your recorded competencies align strongly with top internships—focus on tailored applications."
+            else "Your recorded competencies align strongly with top internships, focus on tailored applications."
         )
     )
 

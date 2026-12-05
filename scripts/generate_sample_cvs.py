@@ -68,8 +68,8 @@ PROFILES = [
             "Time Management & Technical Documentation",
         ],
         "certifications": [
-            ("AWS Cloud Foundations — Academy Course (2025)", "Skills: Cloud Architecture, Linux Deployment, Security Basics"),
-            ("JPMorgan Chase — Software Engineering Job Simulation (Forage) — Oct 2025", "Skills: Python Debugging, Code Review, REST Integration"),
+            ("AWS Cloud Foundations - Academy Course (2025)", "Skills: Cloud Architecture, Linux Deployment, Security Basics"),
+            ("JPMorgan Chase - Software Engineering Job Simulation (Forage) - Oct 2025", "Skills: Python Debugging, Code Review, REST Integration"),
         ],
         "extracurriculars": [
             ("Member, Google Developers Club", "2024 - to date, Haatso, Ghana",
@@ -126,8 +126,8 @@ PROFILES = [
             "Reliability & Attention to Detail",
         ],
         "certifications": [
-            ("Meta — Introduction to Front-End Development (Coursera) — Sep 2025", "Skills: HTML, CSS, JavaScript, UI Frameworks"),
-            ("Google UX Design Foundations — Dec 2025", "Skills: Wireframing, Accessibility, Usability Testing"),
+            ("Meta - Introduction to Front-End Development (Coursera) - Sep 2025", "Skills: HTML, CSS, JavaScript, UI Frameworks"),
+            ("Google UX Design Foundations - Dec 2025", "Skills: Wireframing, Accessibility, Usability Testing"),
         ],
         "extracurriculars": [
             ("Member, Google Developers Club", "2025 - to date, Haatso, Ghana",
@@ -185,9 +185,9 @@ PROFILES = [
             "Communication & Technical Documentation",
         ],
         "certifications": [
-            ("Electronic Arts — Software Engineering Job Simulation (Forage) — Oct 2025", "Skills: Code Review, Game Development, Object-Oriented Design"),
-            ("Bank of America — Global Markets Sales & Trading Analyst Simulation (Forage) — Oct 2025", "Skills: Market Analysis, Data Analysis, Business Process Improvement"),
-            ("Project Management Job Simulation (Forage) — Sep 2025", "Skills: Project Planning, Project Coordination, Portfolio Management"),
+            ("Electronic Arts - Software Engineering Job Simulation (Forage) - Oct 2025", "Skills: Code Review, Game Development, Object-Oriented Design"),
+            ("Bank of America - Global Markets Sales & Trading Analyst Simulation (Forage) - Oct 2025", "Skills: Market Analysis, Data Analysis, Business Process Improvement"),
+            ("Project Management Job Simulation (Forage) - Sep 2025", "Skills: Project Planning, Project Coordination, Portfolio Management"),
         ],
         "extracurriculars": [
             ("Member, Business Club", "2024 - to date, Haatso, Ghana",
@@ -368,7 +368,7 @@ def _build_docx(prof: dict, out_path: str) -> None:
     # OTHER INTERESTS
     add_section("OTHER INTERESTS")
     for topic, desc, date_loc in prof["interests"]:
-        add_lr(f"- {topic} — {desc}", date_loc, left_bold=False, size=9.2, space_before=2, space_after=1.5)
+        add_lr(f"- {topic} - {desc}", date_loc, left_bold=False, size=9.2, space_before=2, space_after=1.5)
 
     doc.save(out_path)
 
@@ -465,7 +465,7 @@ def _build_pdf(prof: dict, out_path: str) -> None:
         # OTHER INTERESTS
         section("OTHER INTERESTS")
         for topic, desc, date_loc in prof["interests"]:
-            wrapped = textwrap.wrap(f"- {topic} — {desc}", width=74)
+            wrapped = textwrap.wrap(f"- {topic} - {desc}", width=74)
             fig.text(R, y, date_loc, fontsize=8.6, ha="right")
             for ln in wrapped:
                 fig.text(L, y, ln, fontsize=8.7)

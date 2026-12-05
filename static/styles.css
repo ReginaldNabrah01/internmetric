@@ -25,7 +25,7 @@
   --font-main: "Segoe UI", Arial, Helvetica, sans-serif;
 }
 
-/* Soft Dark Theme — comfortable charcoal, never harsh pitch black */
+/* Soft Dark Theme - comfortable charcoal, never harsh pitch black */
 body.theme-dark {
   --brand: #df2543;
   --brand-dark: #b91c36;

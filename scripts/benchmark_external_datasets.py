@@ -3,7 +3,7 @@ In-Scope External Public Dataset Validation for the Academic City University
 AI-Based Employability Assessment and Internship Recommendation System.
 
 Evaluates ONLY datasets directly aligned with project scope (CV NLP extraction
-and public internship/job taxonomy mapping — NO employment outcome prediction):
+and public internship/job taxonomy mapping - NO employment outcome prediction):
   1. datasets/UpdatedResumeDataSet.csv (962 real resumes, 25 categories)
   2. datasets/arbeitnow_live_jobs.json (300 live public job postings)
 """

@@ -613,7 +613,7 @@ function renderReviewPage() {
   const d = state.draft;
   document.getElementById("review-source-note").textContent = state.cvMeta
     ? `Auto-filled from ${state.cvMeta.source.filename} (${state.cvMeta.source.extraction_method})`
-    : "Manual or synthetic profile — edit any field below.";
+    : "Manual or synthetic profile - edit any field below.";
 
   document.getElementById("f-name").value = d.name || "";
   document.getElementById("f-program").value = d.program || "";
@@ -681,7 +681,7 @@ function renderCompEditor() {
           <div class="comp-name">${esc(c.name)} ${tag}</div>
           <div class="levels">${btns}</div>
         </div>
-        <div class="small muted">${LEVEL_NAMES[val]} — ${esc(c.description)}</div>
+        <div class="small muted">${LEVEL_NAMES[val]} - ${esc(c.description)}</div>
         ${evHtml}
       </div>`;
   }).join("");
@@ -765,7 +765,7 @@ function renderReadinessPage() {
 
       <div class="card">
         <h2>Technical Skill Depth (11 Domains)</h2>
-        <p class="small muted">Striped bars mean <em>No evidence recorded yet</em> — never treated as a failure.</p>
+        <p class="small muted">Striped bars mean <em>No evidence recorded yet</em> - never treated as a failure.</p>
         <div class="tech-bars">
           ${techItems.map((t) => `
             <div class="tech-bar-row ${t.level === 0 ? "none" : ""}">
@@ -773,7 +773,7 @@ function renderReadinessPage() {
               <div class="seg-bar ${t.level === 0 ? "none" : ""}">
                 ${[1, 2, 3, 4].map((i) => `<span class="${t.level >= i ? "on" : ""}"></span>`).join("")}
               </div>
-              <span style="text-align:right;font-weight:700">${t.level === 0 ? "—" : `${t.level}/4`}</span>
+              <span style="text-align:right;font-weight:700">${t.level === 0 ? "-" : `${t.level}/4`}</span>
             </div>`).join("")}
         </div>
       </div>
@@ -840,7 +840,7 @@ function renderAdvisorPage() {
                 <p class="small muted" style="margin:0">${esc(u.advice)}</p>
                 ${u.acity_courses?.length ? `<div class="course-tags">${u.acity_courses.map((c) => `<span class="course-tag">ACity Course: ${esc(c)}</span>`).join("")}</div>` : ""}
               </div>`).join("")
-          : `<p class="small muted" style="margin-top:12px">No critical skill gaps detected across your top matches — you are ready to focus on tailored applications!</p>`}
+          : `<p class="small muted" style="margin-top:12px">No critical skill gaps detected across your top matches - you are ready to focus on tailored applications!</p>`}
       </div>
 
       <div class="card">
@@ -1030,8 +1030,8 @@ function renderInspector(r) {
           ${allCriteria.map((c) => `
             <tr>
               <td><b>${esc(c.name)}</b></td>
-              <td>${c.student_level == null ? "—" : c.student_level === 0 ? "Unassessed" : `${c.student_level}/4`}</td>
-              <td>${c.required_level == null ? "—" : `${c.required_level}/4`}</td>
+              <td>${c.student_level == null ? "-" : c.student_level === 0 ? "Unassessed" : `${c.student_level}/4`}</td>
+              <td>${c.required_level == null ? "-" : `${c.required_level}/4`}</td>
               <td>${stPill(c.status)}</td>
             </tr>`).join("")}
         </tbody>

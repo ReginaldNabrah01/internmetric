@@ -448,10 +448,10 @@ def main() -> None:
             [
                 ["Haque et al. (2024)", "Supervised ML classifiers on Malaysian tracer data", "Compares multiple ML models on graduate records", "Predicts binary hiring only; no CV parsing, gap check, or internship ranking"],
                 ["Nouib et al. (2025)", "AHP-TOPSIS + ML on Moroccan job ads", "Links market skill weights with ML scoring", "Targets graduate employability prediction rather than student internship matching"],
-                ["Seesukong et al. (2024) — CARIA", "Competency similarity and gap analysis", "Clear skill matching and gap identification", "Generic career titles; no CV parser, no NO_EVIDENCE state, no mobility rules"],
+                ["Seesukong et al. (2024) - CARIA", "Competency similarity and gap analysis", "Clear skill matching and gap identification", "Generic career titles; no CV parser, no NO_EVIDENCE state, no mobility rules"],
                 ["Angskun et al. (2025)", "Distance-based skill ranking", "Simple skill-distance ranking with gap output", "Manual profile input only; no course mapping or live job feeds"],
                 ["Sarsenbay et al. (2025)", "CliftonStrengths personality + GPT-4", "Strong text reading of job descriptions", "Depends on paid personality tests and external LLM APIs"],
-                ["Guan et al. (2025) — JobFormer", "Skill-aware Transformer (recall and rank)", "High accuracy on large interaction datasets", "Needs huge click logs; hard to explain in a cold-start campus portal"],
+                ["Guan et al. (2025) - JobFormer", "Skill-aware Transformer (recall and rank)", "High accuracy on large interaction datasets", "Needs huge click logs; hard to explain in a cold-start campus portal"],
                 ["InternMetric (Proposed, 2026)", "CV NLP + 23-Skill Rubric + TF-IDF/LSA + Gradient Boosting", "All 4 faculties, 4-state gap fairness, ACity course guide, Ghana & sponsored global rules", "Phase I verified with technical and public-dataset benchmarks; campus trial in Phase II"],
             ],
         )
@@ -519,9 +519,9 @@ def main() -> None:
         "and international internships across startups, companies, UN/NGOs, research labs, universities, and "
         "open-source foundations, plus live public postings fetched from Arbeitnow and Remotive; (2) six synthetic "
         "Academic City student profiles (SYN-01 to SYN-06) and three templated demo CVs (PDF and DOCX) for "
-        "repeatable testing; and (3) two real public external datasets—the Kaggle Resume Corpus "
+        "repeatable testing; and (3) two real public external datasets, the Kaggle Resume Corpus "
         "(UpdatedResumeDataSet.csv, 962 resumes across 25 fields) and a 300-posting live job snapshot "
-        "(arbeitnow_live_jobs.json)—used strictly to test CV text classification and job-skill mapping without "
+        "(arbeitnow_live_jobs.json), used strictly to test CV text classification and job-skill mapping without "
         "making employment-prediction claims.",
     )
 

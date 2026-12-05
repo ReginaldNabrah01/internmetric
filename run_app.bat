@@ -1,5 +1,5 @@
 @echo off
-title InternMetric — Academic City University
+title InternMetric - Academic City University
 cd /d "%~dp0"
 
 echo ========================================================

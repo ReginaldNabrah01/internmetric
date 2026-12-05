@@ -335,7 +335,7 @@ def _evaluate_eligibility(
     # 0. International Mobility & Sponsorship Policy
     geo_scope, sponsorship_summary, geo_allowed = _classify_geo_mobility(internship)
     if geo_scope == "Global Remote":
-        reasons.append("Global Remote opportunity — accessible from Ghana.")
+        reasons.append("Global Remote opportunity - accessible from Ghana.")
     elif geo_scope == "Global Fully Sponsored":
         reasons.append(f"International On-site with full sponsorship ({sponsorship_summary}).")
     elif not geo_allowed:

@@ -104,7 +104,7 @@ def main() -> None:
     _add_content_slide(prs, "PROBLEM STATEMENT", [
         "Undergraduates often apply for internships without knowing which skills on their CV meet employer requirements or where their main gaps lie.",
         "Existing employability models (Haque et al., 2024; Nouib et al., 2025) predict post-graduation hiring outcomes rather than guiding current students before applying.",
-        "Generic job boards act like 'black boxes'—they rarely explain why a role was suggested and unfairly treat unmentioned CV skills as weaknesses.",
+        "Generic job boards act like 'black boxes'-they rarely explain why a role was suggested and unfairly treat unmentioned CV skills as weaknesses.",
         "Academic City undergraduates need one transparent web portal that reads their CV, links gaps to ACity courses, and filters realistic Ghanaian and sponsored international internships.",
     ], font_pt=16)
 
@@ -118,7 +118,7 @@ def main() -> None:
 
     # SLIDE 6: OBJECTIVES
     _add_content_slide(prs, "OBJECTIVES", [
-        "Aim: Design, build, and verify InternMetric—a fully functional web system that assesses employability skills, detects gaps, and recommends suitable internships with clear reasons.",
+        "Aim: Design, build, and verify InternMetric, a fully functional web system that assesses employability skills, detects gaps, and recommends suitable internships with clear reasons.",
         "Objective 1 (Achieved): Model 23 competencies (8 universal NACE + 15 multi-faculty skills) and parse PDF/DOCX/TXT CVs in memory with quoted proof.",
         "Objective 2 (Achieved): Build a fair four-state gap checker (Matched, Gap, No Evidence, Not Stated) linked to official Academic City University courses.",
         "Objective 3 (Achieved): Rank 60 curated & live internships via hybrid scoring (5-fold CV R² >= 0.90 achieved: 0.9848) with 13/13 automated tests passing.",
@@ -142,7 +142,7 @@ def main() -> None:
 
     # SLIDE 9: INNOVATION
     _add_content_slide(prs, "INNOVATION", [
-        "Four-State Gap Fairness: Strictly separates Matched, Confirmed Gap, No Evidence (unassessed), and Not Stated (undisclosed by employer)—never penalizing omitted CV skills.",
+        "Four-State Gap Fairness: Strictly separates Matched, Confirmed Gap, No Evidence (unassessed), and Not Stated (undisclosed by employer), never penalizing omitted CV skills.",
         "Curriculum-Linked Course Guide: Automatically maps each student's biggest skill gaps to exact Academic City University courses across all four faculties.",
         "International Mobility & Sponsorship Policy: Roles inside Ghana allow all work modes; overseas roles are Eligible ONLY if Global Remote or Fully Sponsored (flights, housing, food, allowance).",
         "Diverse Opportunity Pool: Unites 60 curated roles (startups, companies, UN/NGOs, research labs, universities) with real-time live public job feeds.",

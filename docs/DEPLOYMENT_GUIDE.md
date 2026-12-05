@@ -1,4 +1,4 @@
-# GitHub & Public Web Deployment Guide — InternMetric
+# GitHub & Public Web Deployment Guide - InternMetric
 
 This guide explains how to publish **InternMetric** (AI-Based Employability Assessment and Internship Recommendation System for Academic City University) to **GitHub** and host it live on **Render.com** (free HTTPS web link) so any Academic City University undergraduate can open it directly in their browser.
 
@@ -6,7 +6,7 @@ This guide explains how to publish **InternMetric** (AI-Based Employability Asse
 
 ## Step 1: Push Your Project to GitHub
 
-1. Create a free empty repository on [github.com](https://github.com) named **`internmetric`** (leave it empty — no README or `.gitignore`, since this folder already has both).
+1. Create a free empty repository on [github.com](https://github.com) named **`internmetric`** (leave it empty - no README or `.gitignore`, since this folder already has both).
 2. Open PowerShell inside `FinalYearProject/` and run:
    ```powershell
    git remote add origin https://github.com/<YOUR-USERNAME>/internmetric.git
@@ -32,6 +32,6 @@ Because this repository already includes **`render.yaml`** and **`requirements.t
    ```text
    https://internmetric.onrender.com
    ```
-7. Share that URL directly with your supervisor, defense panel, or Academic City University students — **zero Python or GitHub setup required**.
+7. Share that URL directly with your supervisor, defense panel, or Academic City University students - **zero Python or GitHub setup required**.
 
 > **Note on Free Tier:** On Render's free tier, the server sleeps after 15 minutes of inactivity and wakes up in ~30 seconds on the first visit. Open the link 2 minutes before your Phase 1 defense demo so it is warm and instant.

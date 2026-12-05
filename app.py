@@ -116,7 +116,7 @@ class EmployabilityHandler(SimpleHTTPRequestHandler):
         if path == "/api/health":
             self._send_json({
                 "status": "ok",
-                "service": "InternMetric — AI-Based Employability Assessment and Internship Recommendation System",
+                "service": "InternMetric - AI-Based Employability Assessment and Internship Recommendation System",
                 "pdf_backend": "pypdf" if PdfReader is not None else "basic",
             })
             return

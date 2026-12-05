@@ -371,7 +371,7 @@ def _extract_year_of_study(sections: Dict[str, str], text: str, today: date) -> 
     for line in education.split("\n"):
         if not _DEGREE_LINE.search(line) and "university" not in line.lower():
             continue
-        rng = re.search(r"(20\d{2})\s*[-–—to]+\s*(20\d{2}|present|current|date|now)", line, re.I)
+        rng = re.search(r"(20\d{2})\s*[-–-to]+\s*(20\d{2}|present|current|date|now)", line, re.I)
         if rng:
             start = int(rng.group(1))
             end_token = rng.group(2).lower()
@@ -382,7 +382,7 @@ def _extract_year_of_study(sections: Dict[str, str], text: str, today: date) -> 
     lines = education.split("\n")
     for i, line in enumerate(lines):
         if _DEGREE_LINE.search(line) and i + 1 < len(lines):
-            rng = re.search(r"(20\d{2})\s*[-–—to]+\s*(20\d{2}|present|current|date|now)", lines[i + 1], re.I)
+            rng = re.search(r"(20\d{2})\s*[-–-to]+\s*(20\d{2}|present|current|date|now)", lines[i + 1], re.I)
             if rng:
                 start = int(rng.group(1))
                 end_token = rng.group(2).lower()

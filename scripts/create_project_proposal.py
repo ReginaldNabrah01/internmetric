@@ -127,9 +127,9 @@ def main() -> None:
        size=15, bold=True, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=24, line_spacing=1.35)
 
     _p(doc, "Submitted By:", size=12, bold=True, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=6, line_spacing=1.2)
-    _p(doc, "Kwame Agyeman Amankwah — 10022300171", size=12, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=3, line_spacing=1.2)
-    _p(doc, "Richard Fiifi Homiah — 10022300081", size=12, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=3, line_spacing=1.2)
-    _p(doc, "Reginald Justin Tetteh Nabrah — 10022300142", size=12, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=18, line_spacing=1.2)
+    _p(doc, "Kwame Agyeman Amankwah - 10022300171", size=12, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=3, line_spacing=1.2)
+    _p(doc, "Richard Fiifi Homiah - 10022300081", size=12, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=3, line_spacing=1.2)
+    _p(doc, "Reginald Justin Tetteh Nabrah - 10022300142", size=12, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=18, line_spacing=1.2)
 
     _p(doc, "Programme: Bachelor of Science in Computer Science", size=12,
        align=WD_ALIGN_PARAGRAPH.CENTER, space_after=6, line_spacing=1.2)
@@ -179,9 +179,9 @@ def main() -> None:
        "employability readiness, detect competency gaps, and discover suitable Ghanaian and international "
        "internships with clear explanations.")
     _num_item(doc, "1.", "Competency Modeling and CV Extraction:",
-              "Model 23 measurable competencies—8 universal National Association of Colleges and Employers "
+              "Model 23 measurable competencies, 8 universal National Association of Colleges and Employers "
               "(NACE, 2024) Career Readiness Competencies and 15 multi-faculty skills across all four Academic City "
-              "faculties—on a 0 to 4 scale, and parse PDF, DOCX, and TXT CVs in memory with quoted proof.")
+              "faculties, on a 0 to 4 scale, and parse PDF, DOCX, and TXT CVs in memory with quoted proof.")
     _num_item(doc, "2.", "Four-State Gap Checking and Course Guidance:",
               "Build a four-state requirement evaluator (MATCHED, GAP, NO_EVIDENCE, UNAVAILABLE) that avoids "
               "penalizing unrecorded skills as weaknesses, and link detected gaps to relevant Academic City "
@@ -233,16 +233,16 @@ def main() -> None:
         doc,
         ["Phase", "Timeline", "Key Activities", "Expected Deliverable"],
         [
-            ["Phase I — Design & Core Build", "Oct – Nov 2026",
+            ["Phase I - Design & Core Build", "Oct – Nov 2026",
              "Requirements, 23-skill taxonomy, CV parser, 4-state matcher, hybrid ML ranker, UI portal",
              "Working InternMetric web system & Chapters 1–3"],
-            ["Phase I — Testing & Defense", "Nov – Dec 2026",
+            ["Phase I - Testing & Defense", "Nov – Dec 2026",
              "13 automated unit tests, 5-fold CV benchmark, public dataset checks, Render cloud deployment",
              "Phase I Thesis (Ch. 1–5), Defense Slides & Live Demo"],
-            ["Phase II — Campus Readiness", "Jan – Mar 2027",
+            ["Phase II - Campus Readiness", "Jan – Mar 2027",
              "Migrate storage to managed PostgreSQL, integrate Career Services postings, refine UI",
              "Production-ready multi-faculty web portal"],
-            ["Phase II — Pilot & Final Thesis", "Apr – May 2027",
+            ["Phase II - Pilot & Final Thesis", "Apr – May 2027",
              "Approved campus pilot evaluation across all 4 faculties, final thesis review & submission",
              "Final Bound Thesis & Deployed University System"],
         ],
