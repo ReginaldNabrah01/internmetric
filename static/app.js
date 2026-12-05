@@ -759,7 +759,7 @@ function renderReadinessPage() {
           </div>
         </div>
         <h2>NACE 8-Competency Profile</h2>
-        <p class="small muted">Your career-readiness indicators on a 0–4 academic scale.</p>
+        <p class="small muted">Your career-readiness indicators on a 0-4 academic scale.</p>
         <div class="radar-wrap">${buildNaceRadar(a.nace_breakdown)}</div>
       </div>
 

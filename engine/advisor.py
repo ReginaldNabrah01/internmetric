@@ -123,7 +123,7 @@ def generate_ai_advice(
     if not strategic_tips:
         strategic_tips.append(
             f"You qualify for {len(eligible_recs)} of {len(recommendations)} evaluated internships. "
-            f"Shortlist your top 3–5 matches, tailor your CV bullet points to their matched skills, and book a mock interview with Academic City Career Services."
+            f"Shortlist your top 3-5 matches, tailor your CV bullet points to their matched skills, and book a mock interview with Academic City Career Services."
         )
 
     headline = (

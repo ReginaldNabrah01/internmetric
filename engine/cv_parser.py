@@ -371,7 +371,7 @@ def _extract_year_of_study(sections: Dict[str, str], text: str, today: date) -> 
     for line in education.split("\n"):
         if not _DEGREE_LINE.search(line) and "university" not in line.lower():
             continue
-        rng = re.search(r"(20\d{2})\s*[-–-to]+\s*(20\d{2}|present|current|date|now)", line, re.I)
+        rng = re.search(r"(20\d{2})\s*[---to]+\s*(20\d{2}|present|current|date|now)", line, re.I)
         if rng:
             start = int(rng.group(1))
             end_token = rng.group(2).lower()
@@ -382,7 +382,7 @@ def _extract_year_of_study(sections: Dict[str, str], text: str, today: date) -> 
     lines = education.split("\n")
     for i, line in enumerate(lines):
         if _DEGREE_LINE.search(line) and i + 1 < len(lines):
-            rng = re.search(r"(20\d{2})\s*[-–-to]+\s*(20\d{2}|present|current|date|now)", lines[i + 1], re.I)
+            rng = re.search(r"(20\d{2})\s*[---to]+\s*(20\d{2}|present|current|date|now)", lines[i + 1], re.I)
             if rng:
                 start = int(rng.group(1))
                 end_token = rng.group(2).lower()
@@ -394,7 +394,7 @@ def _extract_year_of_study(sections: Dict[str, str], text: str, today: date) -> 
 
 def _extract_gpa(text: str) -> Tuple[Optional[float], Optional[str]]:
     patterns = [
-        r"\b(?:c\.?\s?gpa|cumulative\s+gpa|gpa|grade\s+point\s+average)\b\s*(?:of|:|-|–|=)?\s*([0-5](?:\.\d{1,2})?)\s*(?:/\s*([45](?:\.0+)?))?",
+        r"\b(?:c\.?\s?gpa|cumulative\s+gpa|gpa|grade\s+point\s+average)\b\s*(?:of|:|-|-|=)?\s*([0-5](?:\.\d{1,2})?)\s*(?:/\s*([45](?:\.0+)?))?",
         r"\b([0-5]\.\d{1,2})\s*/\s*([45](?:\.0+)?)\s*(?:c?gpa)?",
     ]
     for pat in patterns:
@@ -413,7 +413,7 @@ def _extract_gpa(text: str) -> Tuple[Optional[float], Optional[str]]:
 def _extract_coursework(text: str) -> str:
     lines = text.split("\n")
     for i, line in enumerate(lines):
-        m = re.search(r"(relevant\s+)?(course\s*work|courses\s+taken|key\s+modules|relevant\s+courses|modules)\s*[:\-–]\s*(.*)", line, re.I)
+        m = re.search(r"(relevant\s+)?(course\s*work|courses\s+taken|key\s+modules|relevant\s+courses|modules)\s*[:\--]\s*(.*)", line, re.I)
         if m:
             content = m.group(3).strip()
             if not content and i + 1 < len(lines):

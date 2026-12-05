@@ -162,7 +162,7 @@ def main() -> None:
         ax2.annotate(f"{b.get_height():.2f}", xy=(b.get_x() + b.get_width() / 2, b.get_height()),
                      xytext=(0, 3), textcoords="offset points", ha="center", va="bottom", fontsize=8.5)
 
-    plt.suptitle("ML Fit Regressor Benchmark (1,800 Synthetic Student–Internship Pairs)", fontsize=11, weight="bold")
+    plt.suptitle("ML Fit Regressor Benchmark (1,800 Synthetic Student-Internship Pairs)", fontsize=11, weight="bold")
     plt.tight_layout()
     plt.savefig(os.path.join(FIG_DIR, "ml_model_comparison.png"), dpi=200)
     plt.close()

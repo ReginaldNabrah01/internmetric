@@ -216,13 +216,13 @@ def build_ch1_to_3_pptx() -> None:
     # SLIDE 10: REFERENCES
     _add_content_slide(prs, "REFERENCES", [
         "Academic City University. (n.d.). Career services. https://acity.edu.gh/student-life/career-services/",
-        "Angskun, T., Seesukong, S., & Angskun, J. (2025). Improving employment opportunities by recommending student careers based on employability skills. ICMET '24, 64–70.",
+        "Angskun, T., Seesukong, S., & Angskun, J. (2025). Improving employment opportunities by recommending student careers based on employability skills. ICMET '24, 64-70.",
         "Guan, Z., et al. (2025). JobFormer: Skill-aware job recommendation with semantic-enhanced Transformer. ACM TKDD, 19(1), Article 18.",
         "Iwara, I. O. (2025). Graduate employability in Africa. Sustainability, 17(10), Article 4628.",
         "Manganello, F., et al. (2025). Machine learning for post-diploma educational and career guidance. Frontiers in Education, 10, Article 1578979.",
         "National Association of Colleges and Employers. (2024). Career readiness competencies.",
         "Omane-Adjekum, C. (2026). Employability and work performance of accounting education graduates in Ghana. Discover Education, 5, Article 132.",
-        "Seesukong, S., et al. (2024). CARIA: A personalized career recommender based on individual competency similarity measure. IJICTE, 20(1), 1–24.",
+        "Seesukong, S., et al. (2024). CARIA: A personalized career recommender based on individual competency similarity measure. IJICTE, 20(1), 1-24.",
         "Tabassi, E. (2023). Artificial intelligence risk management framework (NIST AI 100-1). | Tang, F., et al. (2025). Explainable person-job recommendations. Frontiers in AI, 8.",
     ], font_pt=11)
 

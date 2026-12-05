@@ -36,7 +36,7 @@ PROFILES = [
         "hs_name": "Prempeh College",
         "hs_loc": "Kumasi, Ghana",
         "hs_prog": "WASSCE General Science",
-        "hs_date": "Jan 2020 – Jan 2023",
+        "hs_date": "Jan 2020, Jan 2023",
         "projects": [
             {
                 "title": "Campus Library REST API & Search Engine",
@@ -95,7 +95,7 @@ PROFILES = [
         "hs_name": "Mfantsipim School",
         "hs_loc": "Cape Coast, Ghana",
         "hs_prog": "WASSCE General Science",
-        "hs_date": "Jan 2021 – Jan 2024",
+        "hs_date": "Jan 2021, Jan 2024",
         "projects": [
             {
                 "title": "Academic City Hostel & Event Portal (Web Application)",
@@ -153,7 +153,7 @@ PROFILES = [
         "hs_name": "Accra Academy",
         "hs_loc": "Accra, Ghana",
         "hs_prog": "WASSCE Business",
-        "hs_date": "Jan 2021 – Jan 2023",
+        "hs_date": "Jan 2021, Jan 2023",
         "projects": [
             {
                 "title": "Online Shopping Cart (Console Application)",

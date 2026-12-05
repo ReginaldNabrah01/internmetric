@@ -183,7 +183,7 @@ def fetch_arbeitnow_jobs(limit: int = 6) -> List[Dict[str, Any]]:
             "location": location,
             "work_mode": work_mode,
             "domain": _infer_domain(title, desc),
-            "duration": "3–6 Months",
+            "duration": "3-6 Months",
             "stipend": "Not Disclosed",
             "sponsorship_package": {
                 "full_travel": True,

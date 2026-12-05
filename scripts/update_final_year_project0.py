@@ -301,7 +301,7 @@ def main() -> None:
             _replace_text_keep_block(
                 p,
                 "1. To model 23 measurable employability competencies (8 National Association of Colleges and "
-                "Employers [NACE, 2024] competencies and 15 multi-faculty skills) on a 0–4 scale and extract "
+                "Employers [NACE, 2024] competencies and 15 multi-faculty skills) on a 0-4 scale and extract "
                 "them automatically from uploaded PDF, DOCX, and TXT CVs.",
             )
             p.paragraph_format.left_indent = Inches(0.35)
@@ -530,10 +530,10 @@ def main() -> None:
         ref_anchor,
         "When a student uploads a PDF (read with pypdf), DOCX (read from Office Open XML), or TXT CV, "
         "engine/cv_parser.py detects their degree programme (across all 21 Academic City undergraduate majors), "
-        "year of study, CGPA, coursework, and projects, suggesting starting 0–4 skill ratings with exact quotes "
+        "year of study, CGPA, coursework, and projects, suggesting starting 0-4 skill ratings with exact quotes "
         "from the CV. Before ranking occurs, the student confirms every skill level. Each internship requirement "
         "is labeled as MATCHED, GAP, NO_EVIDENCE (unassessed), or UNAVAILABLE (not disclosed by employer). "
-        "Every match score (0–100%) blends 75% transparent rubric scoring (Skill Match 45%, NACE Alignment 20%, "
+        "Every match score (0-100%) blends 75% transparent rubric scoring (Skill Match 45%, NACE Alignment 20%, "
         "TF-IDF/LSA text similarity 20%, Eligibility 15%) with 25% trained Gradient Boosting estimation. Roles "
         "inside Ghana allow all work modes, while roles outside Ghana are marked Eligible only if Global Remote "
         "or Fully Sponsored (flights, local transport, food, housing, and allowance).",
@@ -582,10 +582,10 @@ def main() -> None:
             ["FT-03", "test_unavailable_posting_metadata_is_flagged", "Missing employer GPA/stipend flagged UNAVAILABLE", "PASS"],
             ["FT-04", "test_cv_parsing_docx_and_pdf_samples", "PDF/DOCX extraction of details and quoted proof", "PASS"],
             ["FT-05", "test_auth_signup_login_and_session", "PBKDF2 login, Google Sign-In, settings, and logout", "PASS"],
-            ["AI-01", "test_ai_ml_model_training_and_prediction", "5-fold CV R² > 0.90 on 1,800 pairs and 0–100% output", "PASS"],
+            ["AI-01", "test_ai_ml_model_training_and_prediction", "5-fold CV R² > 0.90 on 1,800 pairs and 0-100% output", "PASS"],
             ["AI-02", "test_live_feed_normalization_helpers", "HTML cleaning, domain tagging, and skill mapping", "PASS"],
             ["AI-03", "test_ai_advisor_and_acity_curriculum_mapping", "Skill upgrades linked to official ACity courses", "PASS"],
-            ["RT-01–04", "test_recommendation_domain_relevance_across_profiles", "Correct domain Top-1 matches for SYN-01, 02, 04, 05", "PASS"],
+            ["RT-01-04", "test_recommendation_domain_relevance_across_profiles", "Correct domain Top-1 matches for SYN-01, 02, 04, 05", "PASS"],
             ["RT-05", "test_eligibility_filtering_and_gpa_year_constraints", "Year-2 and low-GPA (2.40) profiles marked Ineligible", "PASS"],
             ["RT-06", "test_justification_consistency", "Written reasons match computed scores and status", "PASS"],
             ["RT-07", "test_international_mobility_and_sponsorship_policy", "Remote/Sponsored overseas Eligible; unsponsored gated", "PASS"],
