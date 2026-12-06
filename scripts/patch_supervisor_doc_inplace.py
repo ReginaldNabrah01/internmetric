@@ -198,6 +198,7 @@ def main() -> None:
             for r in p.runs:
                 _set_run_font(r, size_pt=14, bold=True)
         elif tu in ("INTRODUCTION", "LITERATURE REVIEW", "METHODOLOGY"):
+            p.style = doc.styles["Heading 1"]
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER
             for r in p.runs:
                 _set_run_font(r, size_pt=14, bold=True)
@@ -208,7 +209,7 @@ def main() -> None:
             p.style = doc.styles["Heading 2"]
             for r in p.runs:
                 _set_run_font(r, size_pt=12, bold=True)
-        elif t == "Introduction" and i > 110:
+        elif t == "Introduction" and i > 100:
             p.style = doc.styles["Heading 2"]
             p.text = "2.1 Introduction"
             for r in p.runs:
