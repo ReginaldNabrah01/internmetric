@@ -357,10 +357,10 @@ def main() -> None:
                 "University's four faculties with Ghanaian and sponsored international internship filtering.",
             )
 
-    # Comment #53: Rebuild Table 2.1 cleanly as a properly sized 5-column table (total width 6.27", fits 1" margins!)
+    # Comment #53: Add 5th column to existing Table 2.1 ("How Our Proposed System Solves These Limitations")
     if doc.tables:
-        old_tbl = doc.tables[0]
-        if len(old_tbl.columns) == 4:
+        tbl = doc.tables[0]
+        if len(tbl.columns) == 4:
             solutions = [
                 "How Our Proposed System Solves These Limitations",
                 "Performs pre-application CV parsing, 23-skill readiness scoring, and explainable internship ranking",
@@ -371,49 +371,17 @@ def main() -> None:
                 "Works in cold-start campus settings with 75% transparent rubric + 25% Gradient Boosting explanations",
                 "Provides full Phase I technical verification and clear Phase II roadmap for live campus pilot",
             ]
-            # Extract original 4 columns word-for-word + append 5th column
-            rows_5col = []
-            for r_idx, row in enumerate(old_tbl.rows):
-                orig_cells = [c.text.strip() for c in row.cells]
-                sol = solutions[r_idx] if r_idx < len(solutions) else ""
-                rows_5col.append(orig_cells + [sol])
-
-            col_widths = [Inches(1.05), Inches(1.15), Inches(1.15), Inches(1.35), Inches(1.57)]  # Total = 6.27"
-            new_tbl = doc.add_table(rows=len(rows_5col), cols=5)
-            new_tbl.autofit = False
-            # Set explicit table width (6.27" = 9028 dxa) and crisp black 0.5pt borders
-            tblPr = new_tbl._tbl.tblPr
-            tblW = OxmlElement("w:tblW")
-            tblW.set(qn("w:w"), "9028")
-            tblW.set(qn("w:type"), "dxa")
-            tblPr.append(tblW)
-            tblBorders = OxmlElement("w:tblBorders")
-            for side in ("top", "left", "bottom", "right", "insideH", "insideV"):
-                b = OxmlElement(f"w:{side}")
-                b.set(qn("w:val"), "single")
-                b.set(qn("w:sz"), "4")
-                b.set(qn("w:space"), "0")
-                b.set(qn("w:color"), "000000")
-                tblBorders.append(b)
-            tblPr.append(tblBorders)
-
-            for r_idx, rdata in enumerate(rows_5col):
-                for c_idx, val in enumerate(rdata):
-                    cell = new_tbl.rows[r_idx].cells[c_idx]
-                    cell.width = col_widths[c_idx]
-                    p = cell.paragraphs[0]
-                    p.alignment = WD_ALIGN_PARAGRAPH.LEFT
-                    p.paragraph_format.first_line_indent = Inches(0)
-                    p.paragraph_format.left_indent = Inches(0)
-                    p.paragraph_format.space_before = Pt(3)
-                    p.paragraph_format.space_after = Pt(3)
-                    p.paragraph_format.line_spacing = 1.15
-                    r = p.add_run(val)
-                    _set_run_font(r, size_pt=9.5 if r_idx > 0 else 10, bold=(r_idx == 0))
-
-            # Insert new properly proportioned table right where old_tbl was, then remove old_tbl
-            old_tbl._tbl.addprevious(new_tbl._tbl)
-            old_tbl._tbl.getparent().remove(old_tbl._tbl)
+            new_col = tbl.add_column(Inches(1.6))
+            for r_idx, row in enumerate(tbl.rows):
+                cell = row.cells[-1]
+                p = cell.paragraphs[0]
+                p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+                p.paragraph_format.first_line_indent = Inches(0)
+                p.paragraph_format.space_before = Pt(2)
+                p.paragraph_format.space_after = Pt(2)
+                txt = solutions[r_idx] if r_idx < len(solutions) else ""
+                r = p.add_run(txt)
+                _set_run_font(r, size_pt=9.5 if r_idx > 0 else 10, bold=(r_idx == 0))
 
     # Comment #58: Apply proper Heading styles to CHAPTER THREE and include ALL 11 required subsections (3.1-3.11)
     if ch3_p is not None and ref_p is not None:
@@ -543,13 +511,8 @@ def main() -> None:
             for r in p.runs:
                 _set_run_font(r, size_pt=12)
 
-    out_target = OUT_DOCX
-    try:
-        doc.save(out_target)
-    except PermissionError:
-        out_target = os.path.join(ROOT, "docs", "InternMetric_Chapters_1_to_3_Final_Fixed.docx")
-        doc.save(out_target)
-    print(f"Saved surgical in-place revised report: {out_target}")
+    doc.save(OUT_DOCX)
+    print(f"Saved surgical in-place revised report: {OUT_DOCX}")
 
 
 if __name__ == "__main__":
