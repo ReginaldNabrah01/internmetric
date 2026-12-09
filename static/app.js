@@ -1041,7 +1041,7 @@ function renderInspector(r) {
     <div class="divider"></div>
     <h5>Recommended Next Steps</h5>
     <ul class="bullets">${r.action_plan.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
-    ${r.source_url ? `<div style="margin-top:14px"><a class="btn btn-primary btn-sm" href="${esc(r.source_url)}" target="_blank" rel="noopener">Open Original Posting <span data-icon="external"></span></a></div>` : ""}
+    ${r.source_url ? `<div style="margin-top:14px"><a class="btn btn-primary btn-sm" href="${esc(r.source_url)}" target="_blank" rel="noopener">${(r.source || "").startsWith("Live") ? "Open Live Job Posting" : "Open Official Careers Portal"} <span data-icon="external"></span></a></div>` : ""}
   `;
   injectIcons(wrap);
 }
@@ -1089,6 +1089,7 @@ function renderCatalogCards() {
         ${i.sponsorship_package?.full_travel ? `<span class="chip ok">Fully Sponsored Relocation</span>` : ""}
       </div>
       <p class="small muted" style="margin-top:8px">${esc(i.description)}</p>
+      ${i.source_url ? `<div style="margin-top:8px"><a class="small" style="font-weight:600;color:var(--accent)" href="${esc(i.source_url)}" target="_blank" rel="noopener">${(i.source || "").startsWith("Live") ? "Open Live Posting ↗" : "Official Careers Portal ↗"}</a></div>` : ""}
     </div>`).join("");
 }
 

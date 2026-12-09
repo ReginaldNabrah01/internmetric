@@ -68,10 +68,10 @@ def init_db(db_path: str = DEFAULT_DB_PATH, seed: bool = True) -> None:
         conn.commit()
 
         if seed:
-            # Always INSERT OR IGNORE so newly added curated postings auto-sync into existing DBs
+            # Always INSERT OR REPLACE curated seed postings so verified URLs/metadata auto-sync into existing DBs
             for item in SEED_INTERNSHIPS:
                 cur.execute(
-                    "INSERT OR IGNORE INTO internships (id, payload) VALUES (?, ?)",
+                    "INSERT OR REPLACE INTO internships (id, payload) VALUES (?, ?)",
                     (item["id"], json.dumps(item)),
                 )
             for prof in SYNTHETIC_PROFILES:
