@@ -45,6 +45,7 @@ from engine.database import (
     init_db,
     list_internships,
     list_profiles,
+    replace_live_internships,
     save_internship,
     save_profile,
 )
@@ -298,11 +299,8 @@ class EmployabilityHandler(SimpleHTTPRequestHandler):
             return
 
         if self.path == "/api/internships/sync-live":
-            live_res = fetch_live_internships(limit=12)
-            saved_count = 0
-            for item in live_res["internships"]:
-                save_internship(item, DEFAULT_DB_PATH)
-                saved_count += 1
+            live_res = fetch_live_internships(limit=30)
+            saved_count = replace_live_internships(live_res["internships"], DEFAULT_DB_PATH)
             self._send_json({
                 "synced": saved_count,
                 "sources_ok": live_res["sources_ok"],
@@ -335,12 +333,22 @@ class EmployabilityHandler(SimpleHTTPRequestHandler):
         self._send_json(result)
 
 
+def _bg_sync_live() -> None:
+    try:
+        live_res = fetch_live_internships(limit=30)
+        if live_res["internships"]:
+            replace_live_internships(live_res["internships"], DEFAULT_DB_PATH)
+    except Exception:
+        pass
+
+
 def run_server(host: str = "127.0.0.1", port: int = 8050) -> None:
     """Initialize SQLite storage and start the multi-threaded HTTP server."""
     import threading
     init_db(DEFAULT_DB_PATH, seed=True)
-    # Pre-warm ML model in background so Render cold starts never delay UI requests
+    # Pre-warm ML model and sync live open postings in background so startup stays instant
     threading.Thread(target=get_ai_model_bundle, daemon=True).start()
+    threading.Thread(target=_bg_sync_live, daemon=True).start()
     server = ThreadingHTTPServer((host, port), EmployabilityHandler)
     print(f"InternMetric running at http://{host}:{port}")
     if PdfReader is None:

@@ -44,7 +44,7 @@ const state = {
   editedCodes: new Set(),
   results: null,
   selectedRecId: null,
-  recFilter: { q: "", elig: "ALL", scope: "ALL", source: "ALL" },
+  recFilter: { q: "", elig: "ALL", scope: "ALL", source: "LIVE" },
 };
 
 document.addEventListener("DOMContentLoaded", async () => {
@@ -891,9 +891,9 @@ function renderMatchesPage() {
         <option value="Global Fully Sponsored">Global Fully Sponsored</option>
       </select>
       <select id="rec-source">
-        <option value="ALL">All sources</option>
-        <option value="LIVE">Live feed postings</option>
-        <option value="CURATED">Curated postings</option>
+        <option value="LIVE">Live Verified Postings Only</option>
+        <option value="ALL">All (Include 60 Phase I Benchmarks)</option>
+        <option value="CURATED">Phase I Benchmarks Only</option>
       </select>
     </div>
 
@@ -909,6 +909,10 @@ function renderMatchesPage() {
   `;
 
   injectIcons(root);
+  const hasLive = recs.some((r) => (r.source || "").startsWith("Live"));
+  if (!hasLive && state.recFilter.source === "LIVE") {
+    state.recFilter.source = "ALL";
+  }
   document.getElementById("rec-elig").value = state.recFilter.elig;
   document.getElementById("rec-scope").value = state.recFilter.scope;
   document.getElementById("rec-source").value = state.recFilter.source;
@@ -1054,7 +1058,7 @@ function sBar(label, val) {
 function bindCatalog() {
   const debouncedCatalog = debounce(renderCatalogCards, 140);
   document.getElementById("cat-search").addEventListener("input", debouncedCatalog);
-  ["cat-domain", "cat-mode"].forEach((id) => {
+  ["cat-domain", "cat-mode", "cat-source"].forEach((id) => {
     document.getElementById(id).addEventListener("change", renderCatalogCards);
   });
   document.getElementById("btn-sync-live-cat").addEventListener("click", syncLiveInternships);
@@ -1071,26 +1075,39 @@ function renderCatalogCards() {
   const q = document.getElementById("cat-search").value.trim().toLowerCase();
   const dom = document.getElementById("cat-domain").value;
   const mode = document.getElementById("cat-mode").value;
+  const srcEl = document.getElementById("cat-source");
+  const hasLive = state.internships.some((i) => (i.source || "").startsWith("Live"));
+  if (!hasLive && srcEl && srcEl.value === "LIVE") {
+    srcEl.value = "ALL";
+  }
+  const src = srcEl ? srcEl.value : "ALL";
   const rows = state.internships.filter((i) => {
+    const isLive = (i.source || "").startsWith("Live");
+    if (src === "LIVE" && !isLive) return false;
+    if (src === "CURATED" && isLive) return false;
     if (dom && i.domain !== dom) return false;
     if (mode && i.work_mode !== mode) return false;
     if (q && !`${i.title} ${i.company} ${i.org_type || ""} ${i.location} ${i.domain} ${i.description}`.toLowerCase().includes(q)) return false;
     return true;
   });
   document.getElementById("cat-count").textContent = `${rows.length} of ${state.internships.length} postings`;
-  document.getElementById("cat-cards").innerHTML = rows.map((i) => `
+  document.getElementById("cat-cards").innerHTML = rows.map((i) => {
+    const isLive = (i.source || "").startsWith("Live");
+    return `
     <div class="cat-card">
       <h4>${esc(i.title)}</h4>
       <div class="small muted">${esc(i.company)} · ${esc(i.location)} (${esc(i.work_mode)})</div>
       <div class="chips">
+        ${isLive ? `<span class="chip ok">Live Verified</span>` : `<span class="chip">Phase I Benchmark</span>`}
         ${i.org_type && i.org_type !== "Company" ? `<span class="chip">${esc(i.org_type)}</span>` : ""}
         <span class="chip">${esc(i.domain)}</span>
         <span class="chip">Year ${i.min_year ?? "Any"}+</span>
         ${i.sponsorship_package?.full_travel ? `<span class="chip ok">Fully Sponsored Relocation</span>` : ""}
       </div>
       <p class="small muted" style="margin-top:8px">${esc(i.description)}</p>
-      ${i.source_url ? `<div style="margin-top:8px"><a class="small" style="font-weight:600;color:var(--accent)" href="${esc(i.source_url)}" target="_blank" rel="noopener">${(i.source || "").startsWith("Live") ? "Open Live Posting ↗" : "Official Careers Portal ↗"}</a></div>` : ""}
-    </div>`).join("");
+      ${i.source_url ? `<div style="margin-top:8px"><a class="small" style="font-weight:600;color:var(--accent)" href="${esc(i.source_url)}" target="_blank" rel="noopener">${isLive ? "Open Live Posting ↗" : "Official Careers Portal ↗"}</a></div>` : ""}
+    </div>`;
+  }).join("");
 }
 
 async function syncLiveInternships() {

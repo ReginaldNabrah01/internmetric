@@ -44,11 +44,17 @@ def _infer_domain(title: str, desc: str) -> str:
         return "Cloud & DevOps"
     if any(k in blob for k in ("flutter", "android", "ios", "mobile", "react native")):
         return "Mobile Development"
-    if any(k in blob for k in ("ui/ux", "ux ", "figma", "product design", "ui design")):
+    if any(k in blob for k in ("ui/ux", "ux ", "figma", "product design", "ui design", "graphic design")):
         return "UI/UX Design"
     if any(k in blob for k in ("frontend", "front-end", "react", "web developer", "full-stack", "fullstack")):
         return "Web Development"
-    if any(k in blob for k in ("business analyst", "product manager", "systems analyst", "operations")):
+    if any(k in blob for k in ("marketing", "social media", "content", "seo", "brand", "public relations", "copywrit")):
+        return "Marketing & Communications"
+    if any(k in blob for k in ("finance", "accounting", "audit", "financial", "payroll", "bookkeep")):
+        return "Finance & Accounting"
+    if any(k in blob for k in ("human resources", "recruiter", "talent", "people operations", "hr ")):
+        return "Human Resources"
+    if any(k in blob for k in ("business analyst", "product manager", "systems analyst", "operations", "account manager", "customer")):
         return "Business Analysis"
     return "Software Engineering"
 
@@ -95,10 +101,24 @@ def _fetch_json(url: str, timeout: int = 8) -> Any:
         return json.loads(resp.read().decode("utf-8", errors="replace"))
 
 
-def fetch_remotive_jobs(limit: int = 8) -> List[Dict[str, Any]]:
-    """Fetch live remote software/data/product internships & junior roles from Remotive."""
-    data = _fetch_json("https://remotive.com/api/remote-jobs?search=intern&limit=25")
-    jobs = data.get("jobs", [])
+def fetch_remotive_jobs(limit: int = 12) -> List[Dict[str, Any]]:
+    """Fetch live remote internships & early-career roles from Remotive."""
+    jobs: List[Dict[str, Any]] = []
+    seen_ids = set()
+    for url in (
+        "https://remotive.com/api/remote-jobs?search=intern&limit=25",
+        "https://remotive.com/api/remote-jobs?limit=40",
+    ):
+        try:
+            data = _fetch_json(url)
+            for j in data.get("jobs", []):
+                jid = j.get("id")
+                if jid not in seen_ids:
+                    seen_ids.add(jid)
+                    jobs.append(j)
+        except Exception:
+            pass
+
     results: List[Dict[str, Any]] = []
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
@@ -108,7 +128,8 @@ def fetch_remotive_jobs(limit: int = 8) -> List[Dict[str, Any]]:
         desc = _strip_html(job.get("description") or "")
         if not title or not company:
             continue
-        if not _INTERN_WORDS.search(f"{title} {desc[:300]}"):
+        # Exclude clearly senior/director/principal roles
+        if re.search(r"\b(senior|sr\.|staff|principal|director|vp|head of|lead|manager)\b", title, re.I) and not _INTERN_WORDS.search(title):
             continue
 
         req_c, pref_c, kws = _extract_posting_competencies(title, desc)
@@ -117,6 +138,7 @@ def fetch_remotive_jobs(limit: int = 8) -> List[Dict[str, Any]]:
             "id": f"LIVE-REM-{job.get('id')}",
             "title": title,
             "company": company,
+            "org_type": "Company",
             "location": job.get("candidate_required_location") or "Remote (Global)",
             "work_mode": "Remote",
             "domain": _infer_domain(title, desc),
@@ -131,12 +153,73 @@ def fetch_remotive_jobs(limit: int = 8) -> List[Dict[str, Any]]:
                 "BSc Data Science",
                 "BSc Artificial Intelligence",
                 "BBA Management Information Systems",
+                "BBA Marketing",
+                "BBA Banking & Finance",
+                "BBA Human Resource Management",
+                "BA Journalism & Mass Communication",
             ],
             "description": desc[:420] + ("…" if len(desc) > 420 else ""),
             "keywords": kws,
             "required_competencies": req_c,
             "preferred_competencies": pref_c,
             "source": "Live Feed (Remotive)",
+            "source_url": job.get("url") or "",
+            "fetched_at": now_iso,
+        })
+        if len(results) >= limit:
+            break
+    return results
+
+
+def fetch_jobicy_jobs(limit: int = 14) -> List[Dict[str, Any]]:
+    """Fetch live remote early-career & internship roles across faculties from Jobicy."""
+    data = _fetch_json("https://jobicy.com/api/v2/remote-jobs?count=50")
+    jobs = data.get("jobs", [])
+    results: List[Dict[str, Any]] = []
+    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+    for job in jobs:
+        title = html.unescape((job.get("jobTitle") or "").strip())
+        company = html.unescape((job.get("companyName") or "").strip())
+        desc = _strip_html(job.get("jobExcerpt") or job.get("jobDescription") or "")
+        if not title or not company:
+            continue
+        if re.search(r"\b(senior|sr\.|staff|principal|director|vp|head of|chief|lead)\b", title, re.I) and not _INTERN_WORDS.search(title):
+            continue
+
+        req_c, pref_c, kws = _extract_posting_competencies(title, desc)
+        geo = html.unescape((job.get("jobGeo") or "Remote (Global)").strip())
+        results.append({
+            "id": f"LIVE-JBC-{job.get('id')}",
+            "title": title,
+            "company": company,
+            "org_type": "Company",
+            "location": geo if "remote" in geo.lower() else f"Remote ({geo})",
+            "work_mode": "Remote",
+            "domain": _infer_domain(title, desc),
+            "duration": "Flexible / See Posting",
+            "stipend": "Not Disclosed",
+            "min_year": 2,
+            "min_gpa": None,
+            "eligible_programs": [
+                "BSc Computer Science",
+                "BSc Information Technology",
+                "BSc Software Engineering",
+                "BSc Data Science",
+                "BSc Artificial Intelligence",
+                "BBA Management Information Systems",
+                "BBA Marketing",
+                "BBA Banking & Finance",
+                "BBA Accounting",
+                "BBA Human Resource Management",
+                "BA Journalism & Mass Communication",
+                "BA Advertising & Public Relations",
+            ],
+            "description": desc[:420] + ("…" if len(desc) > 420 else ""),
+            "keywords": kws,
+            "required_competencies": req_c,
+            "preferred_competencies": pref_c,
+            "source": "Live Feed (Jobicy)",
             "source_url": job.get("url") or "",
             "fetched_at": now_iso,
         })
@@ -215,7 +298,7 @@ def fetch_arbeitnow_jobs(limit: int = 6) -> List[Dict[str, Any]]:
     return results
 
 
-def fetch_live_internships(limit: int = 12) -> Dict[str, Any]:
+def fetch_live_internships(limit: int = 30) -> Dict[str, Any]:
     """
     Attempt to fetch live internship postings from public APIs.
     Returns {internships, sources_queried, errors, fetched_at}.
@@ -225,8 +308,9 @@ def fetch_live_internships(limit: int = 12) -> Dict[str, Any]:
     sources_ok: List[str] = []
 
     for name, fn, lim in (
-        ("Remotive", fetch_remotive_jobs, max(1, limit // 2 + 2)),
-        ("Arbeitnow", fetch_arbeitnow_jobs, max(1, limit // 2)),
+        ("Remotive", fetch_remotive_jobs, max(6, limit // 3 + 2)),
+        ("Jobicy", fetch_jobicy_jobs, max(6, limit // 3 + 4)),
+        ("Arbeitnow", fetch_arbeitnow_jobs, max(6, limit // 3)),
     ):
         try:
             items = fn(limit=lim)

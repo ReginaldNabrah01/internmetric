@@ -105,6 +105,24 @@ def save_internship(internship: Dict[str, Any], db_path: str = DEFAULT_DB_PATH) 
         conn.close()
 
 
+def replace_live_internships(items: List[Dict[str, Any]], db_path: str = DEFAULT_DB_PATH) -> int:
+    """Replace stale LIVE-* postings with freshly verified live API postings."""
+    if not items:
+        return 0
+    conn = get_connection(db_path)
+    try:
+        conn.execute("DELETE FROM internships WHERE id LIKE 'LIVE-%'")
+        for item in items:
+            conn.execute(
+                "INSERT OR REPLACE INTO internships (id, payload) VALUES (?, ?)",
+                (item["id"], json.dumps(item)),
+            )
+        conn.commit()
+        return len(items)
+    finally:
+        conn.close()
+
+
 def list_profiles(db_path: str = DEFAULT_DB_PATH) -> List[Dict[str, Any]]:
     conn = get_connection(db_path)
     try:
