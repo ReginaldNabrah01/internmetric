@@ -598,7 +598,10 @@ function bindReview() {
     }
   });
 
-  document.getElementById("btn-generate").addEventListener("click", async () => {
+  document.getElementById("btn-generate")?.addEventListener("click", async () => {
+    if (!state.draft) {
+      state.draft = { name: "", program: "", year_of_study: 2, gpa: null, preferred_work_mode: "Any", career_interests: "", coursework: "", projects_summary: "", competencies: {} };
+    }
     syncFormToDraft();
     await runAssessment();
   });
@@ -706,28 +709,42 @@ function renderCompEditor() {
 /* ============================ RUN ASSESSMENT ============================ */
 async function runAssessment() {
   const btn = document.getElementById("btn-generate");
-  if (btn) btn.disabled = true;
+  const origText = btn ? btn.textContent : "";
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = "Running AI Assessment…";
+  }
+  toast("Running AI assessment…", "info");
   try {
-    const data = await fetch("/api/assess-and-recommend", {
+    const resp = await fetch("/api/assess-and-recommend", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(state.draft),
-    }).then((r) => r.json());
+      body: JSON.stringify(state.draft || {}),
+    });
+    const data = await resp.json();
+    if (!resp.ok) throw new Error(data.error || `Server error (${resp.status})`);
     state.results = data;
     state.selectedRecId = data.recommendations?.[0]?.internship_id || null;
 
-    const elig = data.recommendations.filter((r) => r.eligibility_status === "Eligible").length;
+    const elig = (data.recommendations || []).filter((r) => r.eligibility_status === "Eligible").length;
     const badge = document.getElementById("nav-match-badge");
-    badge.textContent = String(elig);
-    badge.hidden = false;
+    if (badge) {
+      badge.textContent = String(elig);
+      badge.hidden = false;
+    }
 
     renderReadinessPage();
     renderAdvisorPage();
     renderMatchesPage();
     goToPage("readiness");
-  } catch {
-    toast("Failed to run AI assessment.", "error");
+    toast("AI assessment complete!", "success");
+  } catch (err) {
+    console.error("runAssessment error:", err);
+    toast(err?.message || "Failed to run AI assessment.", "error");
   } finally {
-    if (btn) btn.disabled = false;
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = origText || "Run AI Assessment & View Readiness →";
+    }
   }
 }
 
@@ -1059,7 +1076,7 @@ function bindCatalog() {
   const debouncedCatalog = debounce(renderCatalogCards, 140);
   document.getElementById("cat-search").addEventListener("input", debouncedCatalog);
   ["cat-domain", "cat-mode", "cat-source"].forEach((id) => {
-    document.getElementById(id).addEventListener("change", renderCatalogCards);
+    document.getElementById(id)?.addEventListener("change", renderCatalogCards);
   });
   document.getElementById("btn-sync-live-cat").addEventListener("click", syncLiveInternships);
 }
