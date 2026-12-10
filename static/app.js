@@ -431,7 +431,8 @@ function goToPage(pageId) {
   state.page = pageId;
   document.querySelectorAll(".top-link").forEach((b) => b.classList.toggle("active", b.dataset.page === pageId));
   document.querySelectorAll(".page").forEach((p) => p.classList.toggle("active", p.id === `page-${pageId}`));
-  document.getElementById("banner-step-hint").textContent = PAGE_HINTS[pageId] || "";
+  const bannerHint = document.getElementById("banner-step-hint");
+  if (bannerHint) bannerHint.textContent = PAGE_HINTS[pageId] || "";
   if (pageId === "review") renderReviewPage();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
